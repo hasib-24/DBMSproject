@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Normalization Steps</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7f7fa;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px #0002;
+        padding: 36px 48px 32px 48px;
+      }
+      h1,
+      h2,
+      h3 {
+        color: #1d3557;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 24px;
+      }
+      th,
+      td {
+        border: 1px solid #bdbdbd;
+        padding: 7px 12px;
+        text-align: left;
+      }
+      th {
+        background: #e3f2fd;
+      }
+      .btn {
+        margin-top: 24px;
+        padding: 10px 22px;
+        background: #457b9d;
+        color: #fff;
+        border-radius: 4px;
+        border: none;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      .btn:hover {
+        background: #1d3557;
+      }
+      ul {
+        font-size: 17px;
+      }
+      .step-section {
+        margin-bottom: 38px;
+        padding-bottom: 18px;
+        border-bottom: 1px solid #cfd8dc;
+      }
+      .key-list {
+        margin: 0 0 10px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Normalization Steps</h1>
+
+      <!-- 1NF Step -->
+      <div class="step-section">
+        <h2>First Normal Form (1NF)</h2>
+        <ul>
+          <li>No repeating groups or arrays</li>
+          <li>All attribute values are atomic</li>
+        </ul>
+        {% if table_1nf_data %} {% for table in table_1nf_data %}
+        <h3>Table: 1NF Relation</h3>
+        <table>
+          <tr>
+            {% for attr in table.attrs %}
+            <th>{{ attr }}</th>
+            {% endfor %}
+          </tr>
+          {% for tuple in table.tuples %}
+          <tr>
+            {% for val in tuple %}
+            <td>{{ val }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </table>
+        {% endfor %} {% endif %}
+        <form
+          action="{{ url_for('generate_schema') }}"
+          method="post"
+          style="display: inline"
+        >
+          <input type="hidden" name="nf_step" value="1nf" />
+          <button class="btn">Show Relational Schema (1NF)</button>
+        </form>
+      </div>
+
+      <!-- 2NF Step -->
+      <div class="step-section">
+        <h2>Second Normal Form (2NF)</h2>
+        <ul>
+          <li>In 1NF and no partial dependencies</li>
+        </ul>
+        <div>
+          <b>Candidate Key(s):</b>
+          <ul class="key-list">
+            {% for ck in candidate_keys %}
+            <li>{{ ck }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% if table_2nf_data %} {% for table in table_2nf_data %}
+        <h3>Table: {{ loop.index }}</h3>
+        <table>
+          <tr>
+            {% for attr in table.attrs %}
+            <th>{{ attr }}</th>
+            {% endfor %}
+          </tr>
+          {% for tuple in table.tuples %}
+          <tr>
+            {% for val in tuple %}
+            <td>{{ val }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </table>
+        {% endfor %} {% endif %}
+        <div>
+          <b>Dependency Preserved:</b> {{ "Yes" if dep_preserve_2nf else "No"
+          }}<br />
+          <b>Lossless Decomposition:</b> {{ "Yes" if lossless_2nf else "No" }}
+        </div>
+        <form
+          action="{{ url_for('generate_schema') }}"
+          method="post"
+          style="display: inline"
+        >
+          <input type="hidden" name="nf_step" value="2nf" />
+          <button class="btn">Show Relational Schema (2NF)</button>
+        </form>
+      </div>
+
+      <!-- 3NF Step -->
+      <div class="step-section">
+        <h2>Third Normal Form (3NF)</h2>
+        <ul>
+          <li>In 2NF and no transitive dependencies</li>
+        </ul>
+        {% if table_3nf_data %} {% for table in table_3nf_data %}
+        <h3>Table: {{ loop.index }}</h3>
+        <table>
+          <tr>
+            {% for attr in table.attrs %}
+            <th>{{ attr }}</th>
+            {% endfor %}
+          </tr>
+          {% for tuple in table.tuples %}
+          <tr>
+            {% for val in tuple %}
+            <td>{{ val }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </table>
+        {% endfor %} {% endif %}
+        <div>
+          <b>Dependency Preserved:</b> {{ "Yes" if dep_preserve_3nf else "No"
+          }}<br />
+          <b>Lossless Decomposition:</b> {{ "Yes" if lossless_3nf else "No" }}
+        </div>
+        <form
+          action="{{ url_for('generate_schema') }}"
+          method="post"
+          style="display: inline"
+        >
+          <input type="hidden" name="nf_step" value="3nf" />
+          <button class="btn">Show Relational Schema (3NF)</button>
+        </form>
+      </div>
+
+      <!-- BCNF Step -->
+      <div class="step-section">
+        <h2>Boyce-Codd Normal Form (BCNF)</h2>
+        <ul>
+          <li>In 3NF and every determinant is a candidate key</li>
+        </ul>
+        {% if table_bcnf_data %} {% for table in table_bcnf_data %}
+        <h3>Table: {{ loop.index }}</h3>
+        <table>
+          <tr>
+            {% for attr in table.attrs %}
+            <th>{{ attr }}</th>
+            {% endfor %}
+          </tr>
+          {% for tuple in table.tuples %}
+          <tr>
+            {% for val in tuple %}
+            <td>{{ val }}</td>
+            {% endfor %}
+          </tr>
+          {% endfor %}
+        </table>
+        {% endfor %} {% endif %}
+        <form
+          action="{{ url_for('generate_schema') }}"
+          method="post"
+          style="display: inline"
+        >
+          <input type="hidden" name="nf_step" value="bcnf" />
+          <button class="btn">Show Relational Schema (BCNF)</button>
+        </form>
+      </div>
+      <div class="nav-btns">
+        <button onclick="window.history.back()" class="btn">Back</button>
+      </div>
+    </div>
+  </body>
+</html>

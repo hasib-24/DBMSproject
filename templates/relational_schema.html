@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Relational Schema</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f7f7fa;
+      }
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 2px 12px #0002;
+        padding: 36px 48px 32px 48px;
+      }
+      h1 {
+        color: #1d3557;
+      }
+      .btn {
+        margin: 24px 8px 0 8px;
+        padding: 10px 22px;
+        background: #457b9d;
+        color: #fff;
+        border-radius: 4px;
+        border: none;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        display: inline-block;
+      }
+      .btn:hover {
+        background: #1d3557;
+      }
+      ul {
+        font-size: 17px;
+        margin-bottom: 24px;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        margin-bottom: 24px;
+      }
+      th,
+      td {
+        border: 1px solid #bdbdbd;
+        padding: 7px 12px;
+        text-align: left;
+      }
+      th {
+        background: #e3f2fd;
+      }
+      .rel-schema {
+        font-size: 19px;
+        margin-bottom: 12px;
+        color: #263238;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Relational Schema ({{ nf_step }})</h1>
+      <ul>
+        {% for s in schemas %}
+        <li class="rel-schema">{{ s.schema }}</li>
+        {% endfor %}
+      </ul>
+      <h2>Relationships</h2>
+      {% if relationships %}
+      <table>
+        <tr>
+          <th>From</th>
+          <th>To</th>
+          <th>On Attribute(s)</th>
+        </tr>
+        {% for rel in relationships %}
+        <tr>
+          <td>{{ rel.from }}</td>
+          <td>{{ rel.to }}</td>
+          <td>{{ rel.on }}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% else %}
+      <p>No relationships found.</p>
+      {% endif %}
+
+      <form action="{{ url_for('generate_er_diagram') }}" method="post">
+        <input type="hidden" name="schemas" value='{{ schemas|tojson|safe }}' />
+        <input
+          type="hidden"
+          name="relationships"
+          value='{{ relationships|tojson|safe }}'
+        />
+        <button type="submit" class="btn">Generate ER Diagram</button>
+      </form>
+      <button onclick="window.history.back()" class="btn">Back</button>
+    </div>
+  </body>
+</html>

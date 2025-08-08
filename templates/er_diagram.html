@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ER Diagram</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      .container {
+        max-width: 800px;
+        margin: 40px auto;
+        background: #fff;
+        border-radius: 7px;
+        box-shadow: 0 2px 12px #0002;
+        padding: 36px 48px 32px 48px;
+      }
+      h1 {
+        color: #1d3557;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        margin: 24px auto;
+        background: #f8faff;
+        border: 1px solid #cbe1fa;
+        border-radius: 5px;
+      }
+      .btn {
+        margin-top: 32px;
+        padding: 10px 22px;
+        background: #457b9d;
+        color: #fff;
+        border-radius: 4px;
+        font-size: 17px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: #1d3557;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>ER Diagram</h1>
+      <img src="data:image/png;base64,{{ img_base64 }}" alt="ER Diagram" />
+      <form action="{{ url_for('normalization') }}" method="get">
+        <button class="btn">Back to Normalization</button>
+      </form>
+    </div>
+  </body>
+</html>

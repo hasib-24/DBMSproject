@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Functional Dependencies</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      .container {
+        max-width: 700px;
+        margin: 40px auto 0 auto;
+        background: #fff;
+        border-radius: 7px;
+        box-shadow: 0 2px 12px #0002;
+        padding: 36px 48px 32px 48px;
+      }
+      h1 {
+        color: #1d3557;
+      }
+      ul {
+        font-size: 18px;
+        padding-left: 22px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 20px;
+        font-size: 16px;
+        font-weight: bold;
+        background-color: #457b9d;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        text-decoration: none;
+        margin-top: 26px;
+        transition: background-color 0.2s;
+      }
+      .btn:hover {
+        background-color: #1d3557;
+      }
+      .step {
+        margin-bottom: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Step 3: Functional Dependencies</h1>
+      <div class="step">
+        <ul>
+          {% for fd in fds %}
+          <li>{{ fd }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      <form
+        action="{{ url_for('normalization') }}"
+        method="get"
+        style="display: inline"
+      >
+        <input type="submit" value="View Normalization Process" class="btn" />
+      </form>
+      <br />
+    </div>
+  </body>
+</html>

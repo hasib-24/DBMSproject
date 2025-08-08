@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Cleaned CSV Preview</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+      .container {
+        max-width: 900px;
+        margin: 40px auto 0 auto;
+        background: #fff;
+        border-radius: 7px;
+        box-shadow: 0 2px 12px #0002;
+        padding: 36px 48px 32px 48px;
+      }
+      h1 {
+        color: #1d3557;
+      }
+      .btn {
+        margin-top: 18px;
+        padding: 10px 24px;
+        font-size: 16px;
+        font-weight: bold;
+        background-color: #457b9d;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+      .btn:hover {
+        background-color: #1d3557;
+      }
+      .data {
+        margin-top: 18px;
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 15px;
+      }
+      .data th,
+      .data td {
+        border: 1px solid #aaa;
+        padding: 6px 10px;
+        text-align: left;
+      }
+      .data th {
+        background-color: #f3f3f3;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Step 2: Cleaned CSV Data</h1>
+      <p>Here is your cleaned CSV file:</p>
+      <form action="{{ url_for('functional_dependencies') }}" method="POST">
+        <input
+          type="submit"
+          value="Check Functional Dependencies"
+          class="btn"
+        />
+      </form>
+      <br />
+      <!-- Render the cleaned CSV table -->
+      {{ tables[0]|safe }}
+      <div class="nav-btns">
+        <button onclick="window.history.back()" class="btn">Back</button>
+      </div>
+    </div>
+  </body>
+</html>
